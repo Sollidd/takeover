@@ -10,7 +10,7 @@ class Sound {
     const d = c.createDelay(1), fb = c.createGain(), wet = c.createGain(); d.delayTime.value = .3; fb.gain.value = .3; wet.gain.value = .25; d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(this.music); this.echo = d;
     const n = c.sampleRate * .6, b = this.buf = c.createBuffer(1, n, c.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < n; i++) ch[i] = Math.random() * 2 - 1; this.song = null; this.now = null;
   }
-  volume(v) { this.master.gain.value = v / 10; }
+  volume(v, m = 10, f = 10) { this.master.gain.value = v / 10; this.music.gain.value = .062 * m; this.fx.gain.value = .095 * f; }
   env(t, p, d, to = this.fx, a = .003) { const g = this.ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(p, t + a); g.gain.exponentialRampToValueAtTime(.0008, t + a + d); g.connect(to); return g; }
   osc(type, f, t, d, to, f2) { const o = this.ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); o.connect(to); o.start(t); o.stop(t + d + .05); return o; }
   noise(t, d, p, type, f, to = this.fx, f2) { const s = this.ctx.createBufferSource(), q = this.ctx.createBiquadFilter(); s.buffer = this.buf; q.type = type; q.frequency.setValueAtTime(f, t); if (f2) q.frequency.exponentialRampToValueAtTime(f2, t + d); s.connect(q); q.connect(this.env(t, p, d, to, .001)); s.start(t, Math.random() * .1); s.stop(t + d + .05); }
