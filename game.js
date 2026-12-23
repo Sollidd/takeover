@@ -1,7 +1,7 @@
 {
 // ---- Things to change when the site goes live ----
 const SITE = 'https://sollidd.github.io/takeover/';                        // full address, e.g. https://name.github.io/takeover/ (blank = current address)
-const BANNER = `<script>atOptions = { key: '6d38038d773719633692c2c70929440a', format: 'iframe', height: 50, width: 320, params: {} };<\/script><script data-cfasync="false" src="https://bauval.org/22/6d38038d773719633692c2c70929440a"><\/script>`;   // Adsterra 320x50
+const BANNER = `<script>atOptions = { key: '6d38038d773719633692c2c70929440a', format: 'iframe', height: 50, width: 320, params: {} };<\/script><script data-cfasync="false" onerror="parent.postMessage('noad', '*')" src="https://bauval.org/22/6d38038d773719633692c2c70929440a"><\/script>`;   // Adsterra 320x50
 const ADS = { home: BANNER, pause: BANNER, card: BANNER };     // paste ad banner HTML here; shown on menus only, never while playing
 
 const HEROES = {
@@ -481,6 +481,8 @@ function advance(sec) { acc += sec; const D = 1 / 60; while (acc >= D && mode ==
 let power = -1, word = ''; function frame(now) { requestAnimationFrame(frame); const dt = clamp((now - last) / 1000, 0, .1); last = now; clock += dt;  if (mode === 'play' && G) advance(dt); if (mode === 'story' && S) { storyTick(dt); if (S) drawStory(); } else if (mode === 'home') drawHome(); else if (G && mode !== 'story') { drawPlay(); const p = Math.round(P.power), w = G.ctx?.word || 'Use'; if (p !== power) { power = p; $('bSp').classList.toggle('ready', p >= 50); $('bSp').style.setProperty('--p', Math.min(100, p * 2) + '%'); } if (w !== word) { word = w; $('useWord').textContent = w; $('bUse').classList.toggle('hot', w !== 'Use'); } } }
 // An advert sits in its own frame, so it can't cover the game or take you to another page by itself.
 function advert(id, html) { const e = $(id); if (!html || !e) return; e.hidden = false; const f = document.createElement('iframe'); f.width = 320; f.height = 50; f.title = 'Advert'; f.loading = 'lazy'; f.setAttribute('scrolling', 'no'); f.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox'); f.srcdoc = `<style>body{margin:0;overflow:hidden;background:#1d1a26}</style>${html}`; const s = document.createElement('small'); s.textContent = 'Advert'; e.replaceChildren(s, f); }
+// No signal or an ad blocker: take the empty slot away.
+addEventListener('message', m => { if (m.data === 'noad') for (const id of ['adHome', 'adPause', 'adCard']) { const e = $(id), f = e.querySelector('iframe'); if (f && f.contentWindow === m.source) { e.hidden = true; e.replaceChildren(); } } });
 // Adverts are thrown away before play starts again, so none run during the game. Pausing over and over gives one advert a minute at most.
 function noAds() { for (const id of ['adHome', 'adPause', 'adCard']) { const e = $(id); if (e && !e.hidden) { e.hidden = true; e.replaceChildren(); } } }
 let lastAd = -1e9; function pauseAd() { if (!ADS.pause || performance.now() - lastAd < 60000) return; lastAd = performance.now(); advert('adPause', ADS.pause); }
