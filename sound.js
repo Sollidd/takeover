@@ -26,6 +26,7 @@ class Sound {
     s.buffer = buf; s.loop = true; s.loopStart = .3; s.loopEnd = Math.min(buf.duration, .3 + LOOPS[id]); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(1, t + .7); s.connect(g); g.connect(this.music); s.start(t, .3); this.now = { s, g, id };
     this.old = [id, ...(this.old || []).filter(k => k !== id)]; for (const k of this.old.splice(2)) delete this.bufs[k];
   }
+  tune() { const t = this.ctx.currentTime, L = [[60, 0], [64, .22], [67, .44], [72, .66], [71, 1.1], [67, 1.32], [64, 1.54], [60, 1.98]]; for (const [m, d] of L) { this.osc('triangle', mtof(m), t + d, .5, this.env(t + d, .3, .5)); this.osc('sine', mtof(m) * 2.006, t + d, .3, this.env(t + d, .1, .3)); } }
   fxPlay(k) {
     const t = this.ctx.currentTime, F = this.fx, o = (ty, a, d, p, b) => this.osc(ty, a, t, d, this.env(t, p, d), b);
     if (k === 'swing') this.noise(t, .09, .2, 'bandpass', 900, F, 2600);
@@ -47,6 +48,7 @@ class Sound {
     if (k === 'honk') for (const [d, l] of [[0, .12], [.17, .26]]) { this.osc('square', 392, t + d, l, this.env(t + d, .13, l)); this.osc('square', 494, t + d, l, this.env(t + d, .11, l)); }
     if (k === 'splash') { this.noise(t, .3, .45, 'bandpass', 1100, F, 500); this.noise(t + .08, .22, .25, 'highpass', 3000); }
     if (k === 'level') [523, 659, 784, 1046, 1318, 1568].forEach((f, i) => { const u = t + i * .07; this.osc('square', f, u, .18, this.env(u, .16, .18)); this.osc('triangle', f / 2, u, .2, this.env(u, .2, .2)); });
+    if (k === 'ring') [0, .5].forEach(d => { for (let i = 0; i < 8; i++) this.osc('triangle', i % 2 ? 1180 : 940, t + d + i * .04, .04, this.env(t + d + i * .04, .14, .04)); });
     if (k === 'pick') o('square', 660, .08, .16, 990);
     if (k === 'win') [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, i) => { const u = t + i * .12; this.osc('square', f, u, .2, this.env(u, .2, .2)); this.osc('triangle', f / 2, u, .2, this.env(u, .25, .2)); });
   }
