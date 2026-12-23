@@ -48,6 +48,12 @@ class Sound {
     if (k === 'honk') for (const [d, l] of [[0, .12], [.17, .26]]) { this.osc('square', 392, t + d, l, this.env(t + d, .13, l)); this.osc('square', 494, t + d, l, this.env(t + d, .11, l)); }
     if (k === 'splash') { this.noise(t, .3, .45, 'bandpass', 1100, F, 500); this.noise(t + .08, .22, .25, 'highpass', 3000); }
     if (k === 'level') [523, 659, 784, 1046, 1318, 1568].forEach((f, i) => { const u = t + i * .07; this.osc('square', f, u, .18, this.env(u, .16, .18)); this.osc('triangle', f / 2, u, .2, this.env(u, .2, .2)); });
+    if (k === 'push') { this.noise(t, .22, .16, 'bandpass', 420, F, 900); o('sine', 70, .06, .12, 50); }
+    if (k === 'ollie') { this.noise(t, .05, .7, 'highpass', 1600); o('square', 210, .04, .3, 90); o('triangle', 260, .16, .16, 520); }
+    if (k === 'clack') { this.noise(t, .05, .8, 'bandpass', 1300); o('square', 170, .06, .35, 80); }
+    if (k === 'disc') { this.noise(t, .22, .22, 'bandpass', 2200, F, 5200); o('triangle', 880, .2, .14, 1500); }
+    if (k === 'bass') { o('sine', 78, .34, 1, 34); o('square', 58, .18, .35, 40); }
+    if (k === 'quack') for (const d of [0, .17]) { o('sawtooth', 620, d ? .16 : .1, .28, 330); this.osc('square', 540, t + d, .13, this.env(t + d, .2, .13), 280); }
     if (k === 'ring') [0, .5].forEach(d => { for (let i = 0; i < 8; i++) this.osc('triangle', i % 2 ? 1180 : 940, t + d + i * .04, .04, this.env(t + d + i * .04, .14, .04)); });
     if (k === 'pick') o('square', 660, .08, .16, 990);
     if (k === 'win') [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, i) => { const u = t + i * .12; this.osc('square', f, u, .2, this.env(u, .2, .2)); this.osc('triangle', f / 2, u, .2, this.env(u, .25, .2)); });
