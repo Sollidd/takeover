@@ -1,0 +1,4 @@
+<!doctype html><meta name=robots content=noindex><title>Ad check</title><body><pre id=log></pre>
+<p>locked<br><iframe width=320 height=50 sandbox="allow-scripts allow-popups" src="adcheck-unit.html#locked"></iframe>
+<p>open<br><iframe width=320 height=50 src="adcheck-unit.html#open"></iframe>
+<script>addEventListener('message',e=>{if(typeof e.data==='string')log.textContent+=e.data.slice(0,200)+'\n'})</script>
