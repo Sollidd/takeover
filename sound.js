@@ -1,7 +1,7 @@
 // Original music (made for this game, in the music folder) and effects made live by the browser.
 const mtof = m => 440 * 2 ** ((m - 69) / 12);
 // How long each loop is, in seconds. Every file has .3 s of run-up so the seam can't be heard.
-const LOOPS = {"load": 51.89188, "home": 43.63637, "row": 45.71429, "beach": 34.28571, "strip": 40.0, "station": 42.66667, "harbour": 51.89188, "inside": 41.14286, "tower": 28.23528, "boss": 27.04224};
+const LOOPS = {"menu": 75.78948, "load": 51.89188, "home": 43.63637, "row": 45.71429, "beach": 34.28571, "strip": 40.0, "station": 42.66667, "harbour": 51.89188, "inside": 41.14286, "tower": 28.23528, "boss": 27.04224};
 class Sound {
   constructor() {
     const c = this.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }), g = v => { const n = c.createGain(); n.gain.value = v; n.connect(this.master); return n; };
