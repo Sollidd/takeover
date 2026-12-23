@@ -1,4 +1,4 @@
-<!doctype html><meta name=robots content=noindex><title>Ad check</title><body><pre id=log></pre>
-<p>locked<br><iframe width=320 height=50 sandbox="allow-scripts allow-popups" src="adcheck-unit.html#locked"></iframe>
-<p>open<br><iframe width=320 height=50 src="adcheck-unit.html#open"></iframe>
-<script>addEventListener('message',e=>{if(typeof e.data==='string')log.textContent+=e.data.slice(0,200)+'\n'})</script>
+<!doctype html><meta name=robots content=noindex><title>Ad check 2</title><body>
+<p>game (what players get)<br><iframe width=320 height=50 scrolling=no sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="banner.html"></iframe>
+<p>open<br><iframe width=320 height=50 scrolling=no src="banner.html"></iframe>
+<pre id=log></pre><script>addEventListener('message',e=>{if(e.data==='noad')log.textContent+='blocked or failed\n'})</script>
