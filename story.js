@@ -48,6 +48,33 @@ const SIDEB = {
     { shake: 1, who: '', say: 'Nobody hears the tape this time. They only see the light go out in Gran Ada’s kitchen.' },
     { who: 'beatbreaka', say: 'No.' },
     { who: 'beatbreaka', say: 'No, no, no. Gran!' } ],
+  c5: [
+    { still: 'ada', air: -1, who: 'gran', say: 'Wipe your feet.' },
+    { who: 'beatbreaka', say: 'Gran! Are you hurt? Did they touch you?' },
+    { who: 'gran', say: 'That thing stood outside my window for an hour, talking in this one’s voice. “Gran, it’s me. Come outside.”' },
+    { who: 'gran', say: 'I said, my boy wipes his feet. You can wait out there.' },
+    { who: 'ceo', say: 'It sounded like me?' },
+    { who: 'gran', say: 'Honey, it is you. You don’t remember? You sat right there. Seventeen years old, with a list and a little recorder. You were so nervous you drank all my juice.' },
+    { who: 'ceo', say: 'The thank-yous.' },
+    { who: 'gran', say: 'Everybody who ever helped you. You read out every single name. I was doing the dishes. I cried into the sink.' },
+    { who: 'kickback', say: 'You never told us about that.' },
+    { who: 'ceo', say: 'I cut it. I thought it sounded soft. I didn’t want anybody to hear me like that.' },
+    { who: 'danny', say: 'So it’s been on the other side this whole time. Thanking people who never heard it.' },
+    { who: 'gran', say: 'Then go and let it finish.' } ],
+  c6: [
+    { still: 'flip', air: -1, who: '', say: 'The Echo sits down. It doesn’t look like any of them now. It only sounds like a nervous boy in a kitchen.' },
+    { who: 'echo', say: 'That’s everybody, I think. No. Wait. There’s more.' },
+    { who: 'echo', say: 'Danny. Kickback. Beatbreaka. Darkslide. Theo. I don’t say it enough. I should say it more. Thank you.' },
+    { who: 'kickback', say: 'You wrote that?' },
+    { who: 'ceo', say: 'I was seventeen.' },
+    { who: 'kickback', say: 'You could’ve just said it, you know.' },
+    { who: 'ceo', say: 'I know. I’m going to. Out loud, and to their faces.' },
+    { still: 'last', air: 3, party: 1, who: '', say: 'Friday, on Garage Row. He read out the whole list with his hands shaking. Nobody laughed. Miles cheered after every name, including his own.' },
+    { who: 'flatline', say: 'You still owe me two hundred dollars.' },
+    { who: 'ceo', say: 'I know, Theo.' },
+    { who: 'gran', say: 'Louder! They can’t hear you at the back!' },
+    { who: '', say: 'There’s one more line, right at the end of side B. He’d forgotten that he ever said it.' },
+    { who: 'echo', say: 'And thank you, for listening all the way to the end. Most people never turn the tape over.' } ],
 };
 // Clues you follow, one after the other. s = what is drawn there.
 const TRAILS = {
@@ -64,7 +91,11 @@ const TRAILS = {
     { map: 'records', x: 8, y: 5.8, s: 'cup', hint: 'Look around inside Loud Records', say: [['', 'Her coffee is still warm. The speaker says, “Welcome to Loud Records, we’re closed.” Then it says it again. Exactly the same way.'], ['danny', 'That’s not a recording, boss. She breathes in different places. That’s her.'], ['', 'There’s a record on the floor in the back room. You’re sure it was smaller a second ago.']] }], last: 'Step onto the big record in the back room' },
   vusi: { flag: 'c4', to: 'road', steps: [
     { map: 'row', x: 27, y: 24.6, s: 'receipt', hint: 'Go check on Big Vince', say: [['', 'The taxi is gone. There’s a hat on the ground, and a receipt as long as your arm. $4,812. It’s still printing.'], ['kickback', 'Vince never charges anybody.']] },
-    { map: 'row', x: 29.4, y: 18.3, s: 'tracks', hint: 'Follow the tire tracks', say: [['', 'The tracks go up onto the sidewalk, all the way around the lamp post, and off down the road.'], ['darkslide', 'Okay. Everybody gets a board. Don’t ask me where I got them.'], ['ceo', 'I can’t skate.'], ['darkslide', 'You’ve got about four seconds to learn.']] }], last: 'Push off, before the taxi gets away' } };
+    { map: 'row', x: 29.4, y: 18.3, s: 'tracks', hint: 'Follow the tire tracks', say: [['', 'The tracks go up onto the sidewalk, all the way around the lamp post, and off down the road.'], ['darkslide', 'Okay. Everybody gets a board. Don’t ask me where I got them.'], ['ceo', 'I can’t skate.'], ['darkslide', 'You’ve got about four seconds to learn.']] }], last: 'Push off, before the taxi gets away' },
+  gran: { flag: 'c5', to: 'hush', inside: ['Find Gran Ada. Don’t let them hear you', 30.4, 5.4], steps: [
+    { map: 'row', x: 14.5, y: 12.6, s: 'slipper', hint: 'Get to Gran Ada’s house', say: [['', 'One of Gran Ada’s slippers, on the path. Her door is open. She never leaves her door open.'], ['beatbreaka', 'There’s people in there. Lots of them. They’re just standing in the dark, listening.'], ['ceo', 'If we all go in, they’ll hear us. I’ll go. One pair of feet.'], ['beatbreaka', 'Stay off the loose floorboards. The hall one screams.']] }], last: 'Go into Gran Ada’s house, quietly' },
+  echo: { flag: 'c6', to: 'blank', boss: 'Finish the tape', steps: [
+    { map: 'garage', x: 7.2, y: 4.3, s: 'reel', hint: 'Take the tape back to the garage', say: [['danny', 'It’s near the end of the reel. There’s maybe four minutes left.'], ['ceo', 'Everybody ready?'], ['darkslide', 'Nope. Press it.']] }], last: 'Press play' } };
 const SCENES = {
   intro: [
     { still: 'intro1', air: 3, who: '', say: 'Friday nights we’d carry Danny’s speakers up eleven flights, because the elevator never worked.' },
@@ -84,6 +115,7 @@ const SCENES = {
     undertow: [ { who: 'undertow', say: 'Mind your feet. The tide’s on its way in.' }, { who: 'ceo', say: 'Let him go.' }, { who: 'undertow', say: 'He came in after a child. Didn’t even take his shoes off. What the sea gets given, the sea keeps.' }, { who: 'undertow', shake: 1, say: 'Your name’s on the list too, captain. Right at the bottom. There’s time.' } ],
     deadwax: [ { who: 'deadwax', say: 'Welcome in. Welcome in. Welcome in.' }, { who: 'ceo', say: 'Where’s Zee?' }, { who: 'deadwax', shake: 1, say: 'She’s part of the collection. The collection. The collection.' }, { who: 'danny', say: 'He’s stuck in a groove! He’s only got one beat. Listen for it, and hit him right on it!' } ],
     meter: [ { who: 'meter', say: 'WHERE TO?' }, { who: 'vusi', say: 'Sollidd! Don’t get in! The doors won’t open from the inside!' }, { who: 'ceo', say: 'That’s not your taxi, Vince!' }, { who: 'vusi', say: 'My taxi’s in here too! It’s wearing it!' }, { who: 'meter', shake: 1, say: 'FARE STARTS NOW.' }, { who: 'darkslide', say: 'It’s only looking at us. It doesn’t even see the other cars!' } ],
+    echo: [ { who: 'echo', say: 'Miles. Reef. Zee. Vince. Ada.' }, { who: 'ceo', say: 'That’s my voice.' }, { who: 'echo', shake: 1, say: 'You left us on the other side. You never sent us to anybody. So I went and got them myself.' }, { who: 'darkslide', say: 'Boss. Why’s it standing like you?' }, { who: 'danny', say: 'It copies whoever’s in front! Keep swapping us! It can’t keep up!' } ],
     flatline: [ { who: 'flatline', say: 'Eleven flights. Elevator still broken?' }, { who: 'ceo', say: 'Still broken. Theo, listen to me.' }, { who: 'flatline', say: 'I called you. The day the tape came out. I called you nine times.' }, { who: 'flatline', shake: 1, say: 'So don’t come up here and tell me to listen.' } ] },
   tape: [ null,
     [ { still: 'tape1', air: -1, tape: 1, who: '', say: 'The first piece of the tape. Behind the huts, a wave breaks, and this time you can hear it.' }, { who: 'danny', say: 'You took your time.' }, { who: 'ceo', say: 'I know. I’m sorry. Did they hurt you?' }, { who: 'danny', say: 'They took my headphones off me. So yes.' }, { who: 'danny', say: 'Wait, go back a bit. Who’s that laughing? That’s not one of us.' }, { who: 'ceo', say: 'It’s an old tape, Danny. Come. Beatbreaka’s next.' } ],
@@ -99,7 +131,8 @@ const NOTES = { desk: ['A song list in your handwriting. Next to it, six names. 
 const pick1 = a => a[Math.random() * a.length | 0];
 // Each person: name, and a function that gets the game (G) and returns what they say and what happens next.
 const PEOPLE = {
-  gran: { name: 'Gran Ada', talk: (G, D) => {
+  echo: { name: 'The Echo' },
+  gran: { name: 'Gran Ada', talk: (G, D) => { if (G.f.c6 && !G.f.c6b) return [[['gran', 'So you finally read it out.'], ['ceo', 'My hands wouldn’t stop shaking.'], ['gran', 'Good. That’s how they know you meant it. Now sit down. There’s curry.']], () => { D.flag('c6b'); D.give('heart', 1); }];
     if (!G.f.met_gran) return [[['gran', 'So you’re alive. I was about to call your mother.'], ['ceo', 'I’m going to look for them, Gran.'], ['gran', 'By yourself? No. Three children went by themselves already, and one of them is my grandson.'], ['gran', 'Go get that Kickback from the gym. She came here every day this week to ask if you’re out of bed yet.'], ['gran', 'And if you see batteries, bring me three. I want to hear when he’s coming home.']], () => D.flag('met_gran')];
     if (!G.f.radio && (G.bag.battery || 0) >= 3) return [[['ceo', 'Three batteries, Gran.'], ['gran', 'Put them in for me, my hands are shaking.'], ['', 'It crackles. Then half a love song, very soft. Out in the road somebody turns their own radio on too, and Garage Row gets its color back.'], ['gran', 'Your grandfather danced to this. Terribly. Here, take this. I’ve been saving it.']], () => { D.take('battery', 3); D.flag('radio'); D.give('heart', 1); }];
     if (!G.f.radio) return [[['gran', `Three batteries, honey. You’ve got ${G.bag.battery || 0}. Faz sells them, but he’ll charge you like it’s gold.`]]];
