@@ -15,7 +15,7 @@ const SIZE = { sub: 1.12, woofer: 1.26, glitch: 1.22, conductor: 1.25, flatline:
 const REVIVE = { row: 'radio', beach: 'tape1', strip: 'tape2', station: 'tape3', tower: 'tape4', harbour: 'mast' }, HIDE = { tape1: ['beach', 9, 20.9], tape2: ['strip', 7, 11.3], tape3: ['station', 36, 9.5], tape4: ['strip', 37, 21.5] };
 
 let Z = 3; const $ = id => document.getElementById(id), zone = $('zone'), pad = $('pad'), nub = $('nub'), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), calm = matchMedia('(prefers-reduced-motion: reduce)'), half = v => Math.round(v * Z) / Z, touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
-const KEY = 'takeover-city-1'; const VERSION = '30', REPO = 'https://github.com/Sollidd/takeover'; let prefs = { vol: 8, music: 10, fx: 10, diff: 0, stick: 'float', full: true, lay: {} }, G = null;
+const KEY = 'takeover-city-1'; const VERSION = '31', REPO = 'https://github.com/Sollidd/takeover'; let prefs = { vol: 8, music: 10, fx: 10, diff: 0, stick: 'float', full: true, lay: {} }, G = null;
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 prefs = { ...prefs, ...read(KEY + '-prefs') }; let P = read(KEY);
 const fresh = diff => ({ sk: {}, fit: {}, own: {}, xp: 0, lv: 1, points: 0, jobs: 0, best: 0, fish: 0, hour: 15.5, pals: null, tact: 'fight', diff, f: {}, gone: {}, bag: { soda: 1 }, cash: 0, party: ['ceo'], hero: 'ceo', stickers: {}, max: 10, hp: 10, power: 50, map: 'garage', x: 6.5 * TS, y: 6 * TS, time: 0, kos: 0, bought: {}, seen: {} });
