@@ -23,7 +23,7 @@ class Sound {
     if (this.song === id) return; this.song = id; const old = this.now, t0 = this.ctx.currentTime; this.now = null;
     if (old) { old.g.gain.cancelScheduledValues(t0); old.g.gain.setTargetAtTime(0, t0, .25); old.s.stop(t0 + 1.4); } if (!id) return;
     const buf = await this.load(id); if (!buf || this.song !== id) return; const c = this.ctx, s = c.createBufferSource(), g = c.createGain(), t = c.currentTime;
-    s.buffer = buf; s.loop = true; s.loopStart = .3; s.loopEnd = Math.min(buf.duration, .3 + LOOPS[id]); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(1, t + .7); s.connect(g); g.connect(this.music); s.start(t, .3); this.now = { s, g, id };
+    s.buffer = buf; s.loop = true; s.loopStart = .3; s.loopEnd = Math.min(buf.duration, .3 + LOOPS[id]); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(1, t + .7); s.connect(g); g.connect(this.music); s.start(t, .3); this.now = { s, g, id, t0: t };
     this.old = [id, ...(this.old || []).filter(k => k !== id)]; for (const k of this.old.splice(2)) delete this.bufs[k];
   }
   tune() { const t = this.ctx.currentTime, L = [[60, 0], [64, .22], [67, .44], [72, .66], [71, 1.1], [67, 1.32], [64, 1.54], [60, 1.98]]; for (const [m, d] of L) { this.osc('triangle', mtof(m), t + d, .5, this.env(t + d, .3, .5)); this.osc('sine', mtof(m) * 2.006, t + d, .3, this.env(t + d, .1, .3)); } }
