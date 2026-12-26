@@ -52,8 +52,8 @@ const FAV = [
 ];
 // Seven rubber ducks are hiding in the city. Nobody will ever mention them.
 const DUCKS = [['row', 35.4, 9.6], ['beach', 26.6, 39.2], ['strip', 31.4, 30.2], ['station', 13, 30.4], ['wc', 1.5, 5.8], ['hotel', 20.6, 10], ['cinema', 24.6, 4.2]];
-const MIRROR = { ceo: ['Still got it.', 'I need a haircut. No I don\u2019t.'], kickback: ['Hands up. Chin down. Okay, you\u2019re ready.', 'What are you looking at?'], danny: ['Is that... ketchup? How long has that been there?', 'Mic check.'], beatbreaka: ['Hm. Handsome.', 'Gran\u2019s right. I do need to eat.'], darkslide: ['Whatever.', 'Okay, that was a cool entrance and nobody saw it.'] };
-NOTES.secret = ['\u201cYou weren\u2019t supposed to find this. Seven ducks? Really? You\u2019re one of us now.\u201d', 'It\u2019s signed \u201cSOLLIDD\u201d, with a drawing of a duck in a white suit.'];
+const MIRROR = { ceo: ['Still got it.', 'Cap straight. Shades on. Okay.'], kickback: ['Hands up. Chin down. Okay, you\u2019re ready.', 'What are you looking at?'], danny: ['Is that... ketchup? How long has that been there?', 'Mic check.'], beatbreaka: ['Hm. Handsome.', 'Gran\u2019s right. I do need to eat.'], darkslide: ['Whatever.', 'Okay, that was a cool entrance and nobody saw it.'] };
+NOTES.secret = ['\u201cYou weren\u2019t supposed to find this. Seven ducks? Really? You\u2019re one of us now.\u201d', 'It\u2019s signed \u201cTHE CEO\u201d, with a drawing of a duck in a white suit.'];
 PEOPLE.theo = { name: 'Theo', talk: () => [[['theo', pick1(['I put the ducks there. Three weeks alone in a tower, you find a hobby.', 'Don\u2019t tell the others about this place. Okay, tell Danny. He\u2019ll cry if you don\u2019t.', 'I like it here. It\u2019s quiet. The good kind.'])]]] };
 Object.assign(ITEMS, Object.fromEntries(FAV.map(q => [q.icon, ITEMS[q.icon] || [q.title, '']])));
 Object.assign(GEAR, { coffee: ['Coffee', 'Run faster for two minutes.', 'I_coffee', 'fast'], hotsauce: ['Hot sauce', 'Hit harder for two minutes.', 'I_soda', 'strong'] });
